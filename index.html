@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Angel One Callback</title>
+  <meta name="description" content="Minimal callback page for Angel One SmartAPI authentication and deployment on Vercel." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <main class="shell">
+    <section class="card">
+      <div class="badge">SmartAPI</div>
+      <h1>Callback page ready</h1>
+      <p class="lead">
+        Use this page as your Vercel-hosted redirect URL for Angel One SmartAPI.
+        It is intentionally minimal and safe for quick deployment.
+      </p>
+
+      <div class="grid">
+        <div class="panel">
+          <span class="label">Redirect URL</span>
+          <code id="callback-url">/callback</code>
+        </div>
+        <div class="panel">
+          <span class="label">Status</span>
+          <code>Waiting for auth response</code>
+        </div>
+      </div>
+
+      <div class="actions">
+        <a class="button primary" href="/callback">Open callback route</a>
+        <a class="button secondary" href="https://smartapi.angelone.in/new/apps" target="_blank" rel="noreferrer">Open SmartAPI portal</a>
+      </div>
+
+      <p class="note">
+        Deploy this folder to Vercel, then set the redirect URL in SmartAPI to the deployed <code>/callback</code> route.
+      </p>
+    </section>
+  </main>
+
+  <script>
+    const callbackUrl = document.getElementById('callback-url');
+    const base = window.location.origin;
+    callbackUrl.textContent = `${base}/callback`;
+  </script>
+</body>
+</html>

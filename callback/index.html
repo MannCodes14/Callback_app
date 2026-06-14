@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Callback Received</title>
+  <meta name="robots" content="noindex" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+  <main class="shell">
+    <section class="card">
+      <div class="badge">SmartAPI callback</div>
+      <h1>Auth callback page</h1>
+      <p class="lead">
+        If Angel One redirects here after login, the browser can read the returned query parameters and hand them to your backend script.
+      </p>
+
+      <div class="panel" style="margin-top: 28px;">
+        <span class="label">Current URL</span>
+        <code id="current-url"></code>
+      </div>
+
+      <div class="actions" style="margin-top: 18px;">
+        <a class="button secondary" href="/">Back to home</a>
+      </div>
+
+      <p class="note">
+        Next step: connect this route to a small token-exchange script or a local listener if you want to capture the auth code automatically.
+      </p>
+    </section>
+  </main>
+
+  <script>
+    document.getElementById('current-url').textContent = window.location.href;
+  </script>
+</body>
+</html>
